@@ -1,6 +1,6 @@
 {
   "description": "Flutter plugin, https://flutter.dev",
-  "downloadUrl": "https://github.com/version-fox/vfox-flutter/releases/download/v0.2.6/vfox-flutter-0.2.6.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-flutter/releases/download/v0.2.7/vfox-flutter-0.2.7.zip",
   "homepage": "https://github.com/version-fox/vfox-flutter",
   "license": "Apache 2.0",
   "minRuntimeVersion": "0.3.0",
@@ -8,6 +8,6 @@
   "notes": [
     "See https://github.com/version-fox/vfox-flutter/blob/main/README.md for documentation."
   ],
-  "sha256": "e82fbae7b7e1d6d34963a87ba5e9f5efcb7d31c2dd946596fc4ce3664ff0cd44",
-  "version": "0.2.6"
+  "sha256": "3c2e61ec690eb23a9d6bd1abe93186fa4b16a716698b04ae333ac6e8fbfa97c1",
+  "version": "0.2.7"
 }
