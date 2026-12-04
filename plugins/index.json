@@ -185,6 +185,11 @@
     "homepage": "https://github.com/version-fox/vfox-scala"
   },
   {
+    "name": "socialmediascraper-mcp",
+    "desc": "Node stdio MCP local request discovery and preview adapter; paid execution default-off",
+    "homepage": "https://socialmediascraper.org/"
+  },
+  {
     "name": "terraform",
     "desc": "Terraform plugin, https://www.terraform.io/",
     "homepage": "https://github.com/enochchau/vfox-terraform"
