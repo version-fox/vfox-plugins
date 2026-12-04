@@ -1,0 +1,9 @@
+{
+  "name": "socialmediascraper-mcp",
+  "manifestUrl": "https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.1/manifest.json",
+  "test": {
+    "version": "0.1.1",
+    "check": "socialmediascraper-mcp-check",
+    "resultRegx": "HOMEBREW_MCP_PREVIEW_OK checks=18"
+  }
+}
