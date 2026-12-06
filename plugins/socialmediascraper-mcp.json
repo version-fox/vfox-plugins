@@ -1,13 +1,14 @@
 {
-  "downloadUrl": "https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.1/vfox-socialmediascraper-mcp_0.1.1.zip",
+  "downloadUrl": "https://github.com/shisan12323/vfox-socialmediascraper-mcp/releases/download/v0.1.2/vfox-socialmediascraper-mcp_0.1.2.zip",
   "notes": [
-    "Linux only; existing Node>=20/npm required. Free MIT adapter; provider data separately paid/default-off."
+    "Linux only; existing Node>=20/npm required. Free MIT adapter; provider data separately paid/default-off.",
+    "If the installation Node binary is removed, both launchers fall back to a supported active PATH Node. Reinstall an existing client installation after updating the plugin."
   ],
-  "version": "0.1.1",
+  "version": "0.1.2",
   "homepage": "https://socialmediascraper.org/",
   "minRuntimeVersion": "1.1.0",
   "license": "MIT",
   "description": "Node stdio MCP local request discovery and preview adapter; paid execution default-off",
   "name": "socialmediascraper-mcp",
-  "sha256": "dc23b196540dba411fd421823227ae0a7792b76cb82572006dc56aed0858c32b"
+  "sha256": "3dd7bc6460245dafae424db054f77bf59464b4ea74ba06bf1515840f22bed0e6"
 }
