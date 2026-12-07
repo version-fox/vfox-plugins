@@ -1,6 +1,6 @@
 {
   "description": "php plugin",
-  "downloadUrl": "https://github.com/version-fox/vfox-php/releases/download/v0.3.4/vfox-php-0.3.4.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-php/releases/download/v0.3.5/vfox-php-0.3.5.zip",
   "homepage": "https://github.com/version-fox/vfox-php",
   "license": "Apache 2.0",
   "manifestUrl": "https://github.com/version-fox/vfox-php/releases/download/manifest/manifest.json",
@@ -11,6 +11,6 @@
     "PHP installation requires some dependencies.",
     "For more detailed, please refer to https://github.com/version-fox/vfox-php/blob/main/README.md"
   ],
-  "sha256": "82a6700427597f9bb959260ce7843766f101d421c428a23429c8a2062881f469",
-  "version": "0.3.4"
+  "sha256": "2b3adcbc950af4deb91ce2fed89c586e1b1de7805bbdc9607da1b335895d5c22",
+  "version": "0.3.5"
 }
