@@ -1,6 +1,6 @@
 {
   "description": "Python language support for CPython and GraalPy, https://www.python.org",
-  "downloadUrl": "https://github.com/version-fox/vfox-python/releases/download/v0.6.4/vfox-python-0.6.4.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-python/releases/download/v0.6.5/vfox-python-0.6.5.zip",
   "homepage": "https://github.com/version-fox/vfox-python",
   "legacyFilenames": [
     ".python-version"
@@ -24,6 +24,6 @@
     "Set VFOX_PYTHON_REGISTER_PY_LAUNCHER=0 to disable Windows launcher registration.",
     " "
   ],
-  "sha256": "4a853f27cd1128485c0db1ab00db13b8d78cf64c320cf153057bf715c74f5377",
-  "version": "0.6.4"
+  "sha256": "ba20d64421d5914ad33fa3cd5ea0ccaa47541a83944824a9e0aba330109547a3",
+  "version": "0.6.5"
 }
