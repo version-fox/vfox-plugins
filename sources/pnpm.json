@@ -1,0 +1,9 @@
+{
+  "name": "pnpm",
+  "manifestUrl": "https://github.com/Peng-io/vfox-pnpm/releases/download/manifest/manifest.json",
+  "test": {
+    "version": "12.29.0",
+    "check": "pnpm -v",
+    "resultRegx": "12\\.29\\.0"
+  }
+}
