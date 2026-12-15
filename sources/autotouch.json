@@ -1,0 +1,9 @@
+{
+  "name": "autotouch",
+  "manifestUrl": "https://github.com/Autotouch-AI/vfox-autotouch/releases/download/manifest/manifest.json",
+  "test": {
+    "version": "0.2.0",
+    "check": "autotouch --version",
+    "resultRegx": "autotouch 0\\.2\\.0.*"
+  }
+}
