@@ -1,0 +1,52 @@
+{
+  "description": "Fast, disk space efficient package manager (standalone binary).",
+  "downloadUrl": "https://github.com/Peng-io/vfox-pnpm/releases/download/v0.2.0/vfox-pnpm-0.2.0.zip",
+  "homepage": "https://github.com/Peng-io/vfox-pnpm",
+  "legacyFilenames": [
+    "package.json"
+  ],
+  "license": "Apache 2.0",
+  "manifestUrl": "https://github.com/Peng-io/vfox-pnpm/releases/download/manifest/manifest.json",
+  "minRuntimeVersion": "0.3.0",
+  "name": "pnpm",
+  "notes": [
+    "Upgrade pnpm with `vfox install` (not `pnpm self-update`), and manage Node.js with vfox (not `pnpm env use`).",
+    "To preserve global packages across pnpm versions, set `PNPM_HOME` to a fixed directory outside vfox's SDK path."
+  ],
+  "sha256": "b8dd52a37863fd14c1c520532d50bf172201859ab8ada33ad18bcc521115abbc",
+  "shadowHints": [
+    {
+      "match": "corepack",
+      "message": "Corepack provides its own pnpm shim. Run `corepack disable pnpm` so vfox's pnpm runs."
+    },
+    {
+      "match": "homebrew",
+      "message": "Homebrew installed pnpm. Run `brew uninstall pnpm` or place vfox ahead of Homebrew in PATH."
+    },
+    {
+      "match": "linuxbrew",
+      "message": "Homebrew installed pnpm. Run `brew uninstall pnpm` or place vfox ahead of Homebrew in PATH."
+    },
+    {
+      "match": ".volta",
+      "message": "Volta installed pnpm. Run `volta uninstall pnpm` or place vfox ahead of Volta in PATH."
+    },
+    {
+      "match": "scoop",
+      "message": "Scoop installed pnpm. Run `scoop uninstall pnpm` or place vfox ahead of Scoop in PATH."
+    },
+    {
+      "match": "AppData\\Local\\pnpm",
+      "message": "Standalone pnpm is installed in PNPM_HOME. Remove it or place vfox ahead of PNPM_HOME in PATH."
+    },
+    {
+      "match": ".local/share/pnpm",
+      "message": "Standalone pnpm is installed in PNPM_HOME. Remove it or place vfox ahead of PNPM_HOME in PATH."
+    },
+    {
+      "match": "Library/pnpm",
+      "message": "Standalone pnpm is installed in PNPM_HOME. Remove it or place vfox ahead of PNPM_HOME in PATH."
+    }
+  ],
+  "version": "0.2.0"
+}
