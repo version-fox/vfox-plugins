@@ -1,5 +1,10 @@
 [
   {
+    "name": "autotouch",
+    "desc": "Official vfox plugin for the Autotouch AI CLI (https://www.autotouch.ai)",
+    "homepage": "https://www.autotouch.ai"
+  },
+  {
     "name": "chaosblade",
     "desc": "Chaosblade, is an experimental injection tool provided by Alibaba.",
     "homepage": "https://github.com/vibe-ideas/vfox-chaosblade"
@@ -158,6 +163,11 @@
     "name": "php",
     "desc": "php plugin",
     "homepage": "https://github.com/version-fox/vfox-php"
+  },
+  {
+    "name": "pnpm",
+    "desc": "Fast, disk space efficient package manager (standalone binary).",
+    "homepage": "https://github.com/Peng-io/vfox-pnpm"
   },
   {
     "name": "protobuf",
