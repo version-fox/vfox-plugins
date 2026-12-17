@@ -1,0 +1,20 @@
+{
+  "name": "autotouch",
+  "version": "0.1.0",
+  "description": "Official vfox plugin for the Autotouch AI CLI (https://www.autotouch.ai)",
+  "author": "Autotouch-AI",
+  "homepage": "https://www.autotouch.ai",
+  "license": "MIT",
+  "minRuntimeVersion": "0.3.0",
+  "downloadUrl": "https://github.com/Autotouch-AI/vfox-autotouch/releases/download/v0.1.0/vfox-autotouch_0.1.0.zip",
+  "sha256": "509b95462bc6b0864e7936fde71580ad245dc40e55d22365e39fc5d1e1590203",
+  "manifestUrl": "https://github.com/Autotouch-AI/vfox-autotouch/releases/download/manifest/manifest.json",
+  "updateUrl": "https://github.com/Autotouch-AI/vfox-autotouch",
+  "legacyFilenames": [
+    ".autotouch-version"
+  ],
+  "notes": [
+    "Installs prebuilt Autotouch AI CLI binaries from GitHub Releases with SHA-256 verification.",
+    "Supports Linux (amd64), macOS (arm64), and Windows (amd64, arm64)."
+  ]
+}
