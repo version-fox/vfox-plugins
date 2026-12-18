@@ -5,6 +5,11 @@
     "homepage": "https://www.autotouch.ai"
   },
   {
+    "name": "bun",
+    "desc": "Bun plugin, https://bun.sh/",
+    "homepage": "https://github.com/HeavySnowJakarta/vfox-bun"
+  },
+  {
     "name": "chaosblade",
     "desc": "Chaosblade, is an experimental injection tool provided by Alibaba.",
     "homepage": "https://github.com/vibe-ideas/vfox-chaosblade"
