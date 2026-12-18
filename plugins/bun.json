@@ -1,0 +1,12 @@
+{
+  "manifestUrl": "https://github.com/HeavySnowJakarta/vfox-bun/releases/download/manifest/manifest.json",
+  "notes": [],
+  "description": "Bun plugin, https://bun.sh/",
+  "downloadUrl": "https://github.com/HeavySnowJakarta/vfox-bun/releases/download/v0.2.0/vfox-bun-0.2.0.zip",
+  "minRuntimeVersion": "0.3.0",
+  "name": "bun",
+  "homepage": "https://github.com/HeavySnowJakarta/vfox-bun",
+  "license": "Apache 2.0",
+  "version": "0.2.0",
+  "sha256": "4965f3029a360bacafec9ab84d6dffc0fce9a371cd7dd707c1d69a00ebb70da3"
+}
