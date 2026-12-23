@@ -34,20 +34,13 @@ class PluginUpdater:
             "github-actions[bot]"
         ], check=False)
     
-    def download_manifest(self, manifest_url: str) -> Optional[Dict[str, Any]]:
+    def download_manifest(self, manifest_url: str) -> Dict[str, Any]:
         """Download manifest from URL"""
-        try:
-            response = requests.get(manifest_url, timeout=30)
-            if response.status_code != 200:
-                print(f"Failed to download manifest: {manifest_url} (HTTP {response.status_code})")
-                return None
-            
-            manifest = response.json()
-            return manifest
-        except Exception as e:
-            print(f"Error downloading manifest: {e}")
-            return None
-    
+        response = requests.get(manifest_url, timeout=30)
+        if response.status_code != 200:
+            raise ValueError(f"Manifest download failed (HTTP {response.status_code})")
+        return response.json()
+
     def calculate_sha256(self, file_path: Path) -> str:
         """Calculate SHA256 hash of a file"""
         sha256_hash = hashlib.sha256()
@@ -56,23 +49,15 @@ class PluginUpdater:
                 sha256_hash.update(byte_block)
         return sha256_hash.hexdigest()
     
-    def download_zip(self, download_url: str) -> bool:
-        """Download zip file and calculate SHA256"""
-        try:
-            response = requests.get(download_url, timeout=60, stream=True)
-            if response.status_code != 200:
-                print(f"Failed to download: {download_url}")
-                return False
-            
-            with open(self.tmp_zip_file, 'wb') as f:
-                for chunk in response.iter_content(chunk_size=8192):
-                    f.write(chunk)
-            
-            return True
-        except Exception as e:
-            print(f"Error downloading zip: {e}")
-            return False
-    
+    def download_zip(self, download_url: str) -> None:
+        """Download plugin zip for hashing"""
+        response = requests.get(download_url, timeout=60, stream=True)
+        if response.status_code != 200:
+            raise ValueError(f"Plugin zip download failed (HTTP {response.status_code})")
+        with open(self.tmp_zip_file, 'wb') as f:
+            for chunk in response.iter_content(chunk_size=8192):
+                f.write(chunk)
+
     def check_version_changed(self, plugin_name: str, new_version: str) -> bool:
         """Check if version has changed. Returns True if changed, False if same."""
         plugin_json_file = self.target_dir / f"{plugin_name}.json"
@@ -93,28 +78,26 @@ class PluginUpdater:
         
         return True
     
-    def process_plugin(self, source_file: Path) -> Tuple[bool, Optional[Dict[str, Any]]]:
-        """Process a single plugin source file. Returns (version_changed, manifest_data)"""
+    def process_plugin(self, source_file: Path) -> Tuple[str, Optional[Dict[str, Any]]]:
+        """Return the configured plugin name and its successfully fetched manifest."""
+        source_name = source_file.stem
         try:
             with open(source_file, 'r') as f:
                 source_data = json.load(f)
             
-            source_name = source_data.get('name')
+            source_name = source_data['name']
             manifest_url = source_data.get('manifestUrl')
             
             print(f"::::[Processing] {source_name} => {manifest_url}")
             
             # Download and validate manifest
             manifest = self.download_manifest(manifest_url)
-            if not manifest:
-                return False, None
             
             manifest_name = manifest.get('name')
             
             # Check if name matches
             if manifest_name != source_name:
-                print(f"Name mismatch: source={source_name}, manifest={manifest_name}")
-                return False, None
+                raise ValueError(f"Name mismatch: source={source_name}, manifest={manifest_name}")
             
             # Check if version has changed
             new_version = manifest.get('version')
@@ -122,21 +105,18 @@ class PluginUpdater:
             
             if not version_changed:
                 print(f"No update needed for {manifest_name}")
-                return False, manifest
+                return source_name, manifest
             
             # Download plugin zip and calculate SHA256
             download_url = manifest.get('downloadUrl')
             print(f"::::[Downloading] {download_url} for SHA256")
             
-            if self.download_zip(download_url):
-                sha256 = self.calculate_sha256(self.tmp_zip_file)
-                print(f"::::[SHA256] {sha256}")
-                manifest['sha256'] = sha256
-                self.tmp_zip_file.unlink()  # Remove temp zip
-            else:
-                print(f"Failed to download {download_url}")
-                return False, None
-            
+            self.download_zip(download_url)
+            sha256 = self.calculate_sha256(self.tmp_zip_file)
+            print(f"::::[SHA256] {sha256}")
+            manifest['sha256'] = sha256
+            self.tmp_zip_file.unlink()  # Remove temp zip
+
             # Save plugin JSON
             plugin_json_file = self.target_dir / f"{manifest_name}.json"
             with open(plugin_json_file, 'w') as f:
@@ -150,11 +130,13 @@ class PluginUpdater:
                     f"{manifest_name}: Update to version {new_version}"
                 ], check=False)
             
-            return True, manifest
+            return source_name, manifest
             
         except Exception as e:
-            print(f"Error processing {source_file}: {e}")
-            return False, None
+            message = f"Failed to update {source_name}: {e}"
+            message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+            print(f"::warning::{message}")
+            return source_name, None
     
     def update_all_plugins(self) -> None:
         """Process all plugins in source directory"""
@@ -162,11 +144,15 @@ class PluginUpdater:
         
         self.configure_git()
         
+        previous = {}
+        if self.index_json_file.exists():
+            with self.index_json_file.open() as f:
+                previous = {entry['name']: entry for entry in json.load(f)}
         index_data = []
         
         # Process each source file
         for source_file in sorted(self.source_dir.glob("*.json")):
-            version_changed, manifest = self.process_plugin(source_file)
+            source_name, manifest = self.process_plugin(source_file)
             
             if manifest:
                 # Add to index
@@ -176,6 +162,9 @@ class PluginUpdater:
                     "homepage": manifest.get('homepage', '')
                 }
                 index_data.append(index_entry)
+            elif source_name in previous and (self.target_dir / f"{source_name}.json").is_file():
+                # Keep the last published entry, not every stale manifest on disk.
+                index_data.append(previous[source_name])
             
             print(f"::::[End processing] {source_file.stem}\n")
         
