@@ -3,7 +3,7 @@
     "erlang"
   ],
   "description": "Elixir vfox plugin, support for managing multiple Elixir language versions in Windows & Unix-like system.",
-  "downloadUrl": "https://github.com/version-fox/vfox-elixir/releases/download/v1.0.6/vfox-elixir-1.0.6.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-elixir/releases/download/v1.0.7/vfox-elixir-1.0.7.zip",
   "homepage": "https://github.com/version-fox/vfox-elixir",
   "license": "Apache 2.0",
   "manifestUrl": "https://github.com/version-fox/vfox-elixir/releases/download/manifest/manifest.json",
@@ -12,6 +12,6 @@
   "notes": [
     "Usage, Erlang/OTP and the other ways to install Elixir: https://github.com/version-fox/vfox-elixir/blob/main/README.md"
   ],
-  "sha256": "54fc73830a310ebbe6a0445a3163bcc3e04ef2d0961c761ad56a5e052fcf371f",
-  "version": "1.0.6"
+  "sha256": "fe9253af899d5744b0a816062cedbc5e2fa769233d42ef4d2e40ae6bc49b769b",
+  "version": "1.0.7"
 }
