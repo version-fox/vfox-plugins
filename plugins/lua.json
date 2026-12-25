@@ -1,7 +1,10 @@
 {
   "description": "lua vfox plugin. Use the vfox to manage multiple lua versions on Linux /Darwin MacOS / Windows.",
-  "downloadUrl": "https://github.com/yeshan333/vfox-lua/releases/download/v1.4.0/vfox-lua-1.4.0.zip",
+  "downloadUrl": "https://github.com/yeshan333/vfox-lua/releases/download/v1.5.0/vfox-lua-1.5.0.zip",
   "homepage": "https://github.com/yeshan333/vfox-lua",
+  "legacyFilenames": [
+    ".lua-version"
+  ],
   "license": "Apache 2.0",
   "manifestUrl": "https://github.com/yeshan333/vfox-lua/releases/download/manifest/manifest.json",
   "minRuntimeVersion": "1.0.12",
@@ -9,6 +12,16 @@
   "notes": [
     ""
   ],
-  "sha256": "73bf09eaa0ebe9b30a717a7db63be0f10f7cc2cffa1026a2f1c78463bfb649bf",
-  "version": "1.4.0"
+  "sha256": "54794bc9d0893a22f32eb1778066aabae3f5d5b9e1044eebb3fe78978145ebe3",
+  "shadowHints": [
+    {
+      "match": "homebrew",
+      "message": "Homebrew's lua is earlier in PATH. Run `brew unlink lua`, or adopt that install with `vfox link --detect lua`."
+    },
+    {
+      "match": "linuxbrew",
+      "message": "Linuxbrew's lua is earlier in PATH. Run `brew unlink lua`, or adopt that install with `vfox link --detect lua`."
+    }
+  ],
+  "version": "1.5.0"
 }
