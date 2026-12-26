@@ -1,6 +1,6 @@
 {
     "name": "make",
-    "manifestUrl": "https://github.com/leoli0605/vfox-make/releases/download/manifest/manifest.json",
+    "manifestUrl": "https://github.com/leoliu0605/vfox-make/releases/download/manifest/manifest.json",
     "test": {
       "version": "4.4.1",
       "check": "make --version",
