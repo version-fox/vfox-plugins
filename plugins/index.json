@@ -122,7 +122,7 @@
   {
     "name": "make",
     "desc": "GNU Make plugin for the vfox version manager",
-    "homepage": "https://github.com/leoli0605/vfox-make"
+    "homepage": "https://github.com/leoliu0605/vfox-make"
   },
   {
     "name": "maven",
@@ -157,7 +157,7 @@
   {
     "name": "ninja",
     "desc": "Ninja plugin for the vfox version manager",
-    "homepage": "https://github.com/leoli0605/vfox-ninja"
+    "homepage": "https://github.com/leoliu0605/vfox-ninja"
   },
   {
     "name": "nodejs",
