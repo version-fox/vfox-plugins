@@ -1,6 +1,6 @@
 {
   "description": "etcd vfox plugin, support for managing multiple etcd & etcdctl & etcdutl versions.",
-  "downloadUrl": "https://github.com/version-fox/vfox-etcd/releases/download/v0.2.6/vfox-etcd-0.2.6.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-etcd/releases/download/v0.2.7/vfox-etcd-0.2.7.zip",
   "homepage": "https://github.com/version-fox/vfox-etcd",
   "license": "Apache 2.0",
   "manifestUrl": "https://github.com/version-fox/vfox-etcd/releases/download/manifest/manifest.json",
@@ -9,6 +9,6 @@
   "notes": [
     ""
   ],
-  "sha256": "181cecbe1571f78d1e8bee338f56b6653b7fcbdf825f438bfa3cd555dd93ef6c",
-  "version": "0.2.6"
+  "sha256": "04201c8de5fbad156a0adbda6ea2d7bf159f006200cf4f792a323bbebc330547",
+  "version": "0.2.7"
 }
