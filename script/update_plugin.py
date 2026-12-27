@@ -9,6 +9,11 @@ from pathlib import Path
 from typing import Dict, Any, Optional, Tuple
 
 
+def warn(message: str) -> None:
+    message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    print(f"::warning::{message}")
+
+
 class PluginUpdater:
     def __init__(self, source_dir: str, target_dir: str):
         self.source_dir = Path(source_dir)
@@ -133,21 +138,33 @@ class PluginUpdater:
             return source_name, manifest
             
         except Exception as e:
-            message = f"Failed to update {source_name}: {e}"
-            message = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-            print(f"::warning::{message}")
+            warn(f"Failed to update {source_name}: {e}")
             return source_name, None
     
+    def read_previous_index(self) -> Dict[str, Dict[str, Any]]:
+        """The old index is a fallback, not a prerequisite for rebuilding."""
+        try:
+            with self.index_json_file.open() as f:
+                entries = json.load(f)
+            if not isinstance(entries, list) or not all(
+                isinstance(entry, dict) and isinstance(entry.get("name"), str) and entry["name"]
+                for entry in entries
+            ):
+                raise ValueError("expected a list of named plugin entries")
+            return {entry["name"]: entry for entry in entries}
+        except FileNotFoundError:
+            pass  # First build.
+        except (OSError, ValueError) as e:
+            warn(f"Cannot read previous plugin index; rebuilding from sources: {e}")
+        return {}
+
     def update_all_plugins(self) -> None:
         """Process all plugins in source directory"""
         print(f"Updating plugins: source={self.source_dir}, target={self.target_dir}")
         
         self.configure_git()
         
-        previous = {}
-        if self.index_json_file.exists():
-            with self.index_json_file.open() as f:
-                previous = {entry['name']: entry for entry in json.load(f)}
+        previous = self.read_previous_index()
         index_data = []
         
         # Process each source file
