@@ -57,5 +57,15 @@ jobs:
         path: './plugins'
     - name: Deploy to GitHub Pages
       id: deployment
+      # deploy-pages can look up the artifact before it is visible
+      # (actions/deploy-pages#451). Treat the first attempt as best-effort
+      # and retry after the artifact has had time to appear.
+      continue-on-error: true
       uses: actions/deploy-pages@v5
-
+    - name: Wait for Pages artifact visibility
+      if: steps.deployment.outcome == 'failure'
+      run: sleep 60
+    - name: Retry deploy to GitHub Pages
+      id: deployment-retry
+      if: steps.deployment.outcome == 'failure'
+      uses: actions/deploy-pages@v5
