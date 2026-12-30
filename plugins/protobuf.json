@@ -7,5 +7,6 @@
   "name": "protobuf",
   "homepage": "https://github.com/ahai-code/vfox-protobuf",
   "license": "Apache 2.0",
-  "version": "0.1.1"
+  "version": "0.1.1",
+  "sha256": "b3edc0289ab02bc00398bb6d74a136734ac905c6460a9ee76f4cb2388b3687d5"
 }
