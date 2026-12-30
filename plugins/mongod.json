@@ -2,12 +2,12 @@
   "manifestUrl": "https://raw.githubusercontent.com/echocat/vfox-mongod/refs/heads/main/manifest.json",
   "notes": [],
   "description": "A mise tool plugin for mongod",
-  "downloadUrl": "https://github.com/echocat/vfox-mongod/releases/download/v1.3.2/vfox-mongod-1.3.2.zip",
+  "downloadUrl": "https://github.com/echocat/vfox-mongod/releases/download/v1.3.4/vfox-mongod-1.3.4.zip",
   "minRuntimeVersion": "0.5.0",
   "name": "mongod",
   "homepage": "https://github.com/echocat/vfox-mongod",
   "license": "MIT",
   "legacyFilenames": [],
-  "version": "1.3.2",
-  "sha256": "08339a0dee6169af0ac579d0cfe9b784a038d6b9e9be31f9c31d7c651a1c9d63"
+  "version": "1.3.4",
+  "sha256": "6b638dfc16e14bb3feaac99047242c8cc7c91a1ff682b2f23862b1cf419adfa0"
 }
