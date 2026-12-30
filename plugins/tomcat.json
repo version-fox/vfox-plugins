@@ -13,5 +13,6 @@
   "version": "0.0.1",
   "downloadUrl": "https://github.com/sixmillions/vfox-tomcat/releases/download/v0.1.0/vfox-tomcat-0.1.0.zip",
   "license": "Apache 2.0",
-  "manifestUrl": "https://github.com/sixmillions/vfox-tomcat/releases/download/manifest/manifest.json"
+  "manifestUrl": "https://github.com/sixmillions/vfox-tomcat/releases/download/manifest/manifest.json",
+  "sha256": "b43d124977f21d37cec8039e157ad1b1d6b2a6c1ee6a7f26941ef7322653e073"
 }
