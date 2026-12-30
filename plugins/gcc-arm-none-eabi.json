@@ -8,5 +8,6 @@
   "homepage": "https://github.com/leoliu0605/vfox-gcc-arm-none-eabi",
   "license": "Apache 2.0",
   "legacyFilenames": [],
-  "version": "1.0.1"
+  "version": "1.0.1",
+  "sha256": "594af284c4796660a9493451fee579a48c877f5ea0e684c746587fec8ed21162"
 }
