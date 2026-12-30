@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import tempfile
@@ -22,7 +23,7 @@ class RegistryUpdateTests(unittest.TestCase):
         self.updater.tmp_zip_file = root / "plugin.zip"
         self.index = self.plugins / "index.json"
         git = patch("update_plugin.subprocess.run", return_value=Mock(stdout=""))
-        git.start()
+        self.git = git.start()
         self.addCleanup(git.stop)
 
     def add_source(self, name):
@@ -158,6 +159,41 @@ class RegistryUpdateTests(unittest.TestCase):
         self.assertIn("::warning::Failed to update mismatch: Name mismatch: "
                       "source=mismatch, manifest=other%25%0D%0Aname\n", log)
         self.assertEqual(json.loads(self.index.read_text()), entries)
+
+    def test_a_missing_digest_is_added_although_the_version_is_unchanged(self):
+        names = ["complete", "offline", "old"]
+        for name in names:
+            self.add_source(name)
+        self.index.write_text(json.dumps([self.published(name) for name in names]))
+        stored = {name: self.plugins / (name + ".json") for name in names}
+        complete = dict(self.manifest("complete"), sha256="published before")
+        stored["complete"].write_text(json.dumps(complete))
+        old = dict(self.manifest("old"), downloadUrl="https://example.invalid/stored.zip", note="kept")
+        stored["old"].write_text(json.dumps(old))
+        offline = stored["offline"].read_bytes()
+
+        def fetch(url, **kwargs):
+            slug = url.rsplit("/", 1)[-1]
+            if slug == "offline.zip":
+                return Mock(status_code=503)
+            if slug == "stored.zip":
+                return Mock(status_code=200, iter_content=lambda **kw: [b"zip ", b"fixture"])
+            if slug.endswith(".zip"):
+                return Mock(status_code=200, iter_content=lambda **kw: [b"another zip"])
+            self.assertIn(slug, names)
+            return Mock(status_code=200, json=lambda: self.manifest(slug))
+
+        index = json.loads(self.index.read_text())
+        log = self.run_update(fetch)
+        self.assertEqual(json.loads(stored["old"].read_text()),
+                         dict(old, sha256=hashlib.sha256(b"zip fixture").hexdigest()))
+        self.assertEqual(json.loads(stored["complete"].read_text()), complete)
+        self.assertEqual(stored["offline"].read_bytes(), offline)
+        self.assertIn("::warning::Failed to add the missing sha256 of offline: "
+                      "Plugin zip download failed (HTTP 503)", log)
+        commits = [c.args[0][3] for c in self.git.call_args_list if c.args[0][1] == "commit"]
+        self.assertEqual(commits, ["old: Add missing sha256"])
+        self.assertEqual(json.loads(self.index.read_text()), index)
 
     def test_first_build_without_an_index_does_not_invent_entries(self):
         self.add_source("new")

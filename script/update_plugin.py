@@ -63,6 +63,35 @@ class PluginUpdater:
             for chunk in response.iter_content(chunk_size=8192):
                 f.write(chunk)
 
+    def zip_sha256(self, download_url: str) -> str:
+        """SHA256 of the plugin zip that the URL serves now"""
+        print(f"::::[Downloading] {download_url} for SHA256")
+        self.download_zip(download_url)
+        sha256 = self.calculate_sha256(self.tmp_zip_file)
+        print(f"::::[SHA256] {sha256}")
+        self.tmp_zip_file.unlink()  # Remove temp zip
+        return sha256
+
+    def add_missing_sha256(self, plugin_name: str) -> None:
+        """Add the digest to a manifest that was stored without one, and leave its other fields as they are."""
+        plugin_json_file = self.target_dir / f"{plugin_name}.json"
+        try:
+            with open(plugin_json_file, 'r') as f:
+                stored = json.load(f)
+            if stored.get('sha256'):
+                return
+            stored['sha256'] = self.zip_sha256(stored['downloadUrl'])
+            with open(plugin_json_file, 'w') as f:
+                json.dump(stored, f, indent=2)
+        except Exception as e:
+            warn(f"Failed to add the missing sha256 of {plugin_name}: {e}")
+            return
+        subprocess.run(["git", "add", str(plugin_json_file)], check=False)
+        subprocess.run([
+            "git", "commit", "-m",
+            f"{plugin_name}: Add missing sha256"
+        ], check=False)
+
     def check_version_changed(self, plugin_name: str, new_version: str) -> bool:
         """Check if version has changed. Returns True if changed, False if same."""
         plugin_json_file = self.target_dir / f"{plugin_name}.json"
@@ -110,17 +139,11 @@ class PluginUpdater:
             
             if not version_changed:
                 print(f"No update needed for {manifest_name}")
+                self.add_missing_sha256(manifest_name)
                 return source_name, manifest
             
             # Download plugin zip and calculate SHA256
-            download_url = manifest.get('downloadUrl')
-            print(f"::::[Downloading] {download_url} for SHA256")
-            
-            self.download_zip(download_url)
-            sha256 = self.calculate_sha256(self.tmp_zip_file)
-            print(f"::::[SHA256] {sha256}")
-            manifest['sha256'] = sha256
-            self.tmp_zip_file.unlink()  # Remove temp zip
+            manifest['sha256'] = self.zip_sha256(manifest.get('downloadUrl'))
 
             # Save plugin JSON
             plugin_json_file = self.target_dir / f"{manifest_name}.json"
