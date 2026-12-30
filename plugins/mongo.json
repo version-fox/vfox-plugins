@@ -1,14 +1,14 @@
 {
-  "minRuntimeVersion": "0.3.0",
-  "version": "1.0.1",
   "description": "mongo vfox plugin, support for managing multiple mongo versions.",
+  "downloadUrl": "https://github.com/yeshan333/vfox-mongo/releases/download/v1.0.2/vfox-mongo-1.0.2.zip",
   "homepage": "https://github.com/yeshan333/vfox-mongo",
-  "downloadUrl": "https://github.com/yeshan333/vfox-mongo/releases/download/v1.0.1/vfox-mongo-1.0.1.zip",
+  "license": "Apache 2.0",
+  "manifestUrl": "https://github.com/yeshan333/vfox-mongo/releases/download/manifest/manifest.json",
+  "minRuntimeVersion": "0.3.0",
+  "name": "mongo",
   "notes": [
     ""
   ],
-  "license": "Apache 2.0",
-  "manifestUrl": "https://github.com/yeshan333/vfox-mongo/releases/download/manifest/manifest.json",
-  "name": "mongo",
-  "sha256": "feaefbedd6fe5ed6809d2da70fd231b795e3d8f0ced82eb52a0196b61ad447d5"
+  "sha256": "1ca62ac1d2f5cf1874eb5aa78ccc185a262f7c72447840767fed18c840f4ea32",
+  "version": "1.0.2"
 }
