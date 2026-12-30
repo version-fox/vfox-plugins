@@ -6,5 +6,6 @@
   "description": "Ruby plugin, https://www.ruby-lang.org",
   "notes": [],
   "license": "Apache 2.0",
-  "minRuntimeVersion": "0.5.0"
+  "minRuntimeVersion": "0.5.0",
+  "sha256": "33a5777825e4d7922c8dbeaf23b1459486f96d6cf3a453d978fc71de4df830c2"
 }
