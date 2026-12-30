@@ -8,5 +8,6 @@
   "homepage": "https://github.com/enochchau/vfox-terraform",
   "license": "Apache 2.0",
   "legacyFilenames": [],
-  "version": "0.0.1"
+  "version": "0.0.1",
+  "sha256": "ef35e72231dbf77a63000d85aa04f7fa1607fc21201dcf7b06e1f23db8d21384"
 }
