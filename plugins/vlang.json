@@ -7,5 +7,6 @@
   "name": "vlang",
   "homepage": "https://github.com/ahai-code/vfox-vlang",
   "license": "Apache 2.0",
-  "version": "0.1.2"
+  "version": "0.1.2",
+  "sha256": "27c279dba4e0ebadb81d8154cae79df2014293a283858d44f913cb9e670dff3a"
 }
