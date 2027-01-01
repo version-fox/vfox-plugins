@@ -201,6 +201,15 @@ class RegistryUpdateTests(unittest.TestCase):
         self.assertNotIn("Cannot read previous plugin index", log)
         self.assertEqual(json.loads(self.index.read_text()), [])
 
+    def test_removed_broken_plugins_are_not_offered(self):
+        root = Path(__file__).resolve().parents[1]
+        index = json.loads((root / "plugins" / "index.json").read_text())
+        offered = {entry["name"] for entry in index}
+        for name in ("moonbit", "socialmediascraper-mcp"):
+            self.assertNotIn(name, offered)
+            self.assertFalse((root / "sources" / f"{name}.json").exists())
+            self.assertFalse((root / "plugins" / f"{name}.json").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
