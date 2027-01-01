@@ -1,6 +1,6 @@
 {
   "description": "Erlang/OTP vfox plugin, support for managing multiple Erlang/OTP versions in Windows & Unix-like systems.",
-  "downloadUrl": "https://github.com/version-fox/vfox-erlang/releases/download/v1.2.11/vfox-erlang-1.2.11.zip",
+  "downloadUrl": "https://github.com/version-fox/vfox-erlang/releases/download/v1.2.12/vfox-erlang-1.2.12.zip",
   "homepage": "https://github.com/version-fox/vfox-erlang",
   "license": "Apache 2.0",
   "manifestUrl": "https://github.com/version-fox/vfox-erlang/releases/download/manifest/manifest.json",
@@ -9,6 +9,6 @@
   "notes": [
     ""
   ],
-  "sha256": "6deb7fcfd709a6c00611b66f80027d8b49a9804c02544fd22924a9774d4ab77a",
-  "version": "1.2.11"
+  "sha256": "78ed828b7156ed05baad59a35ad9b87a83dac1f7e625c723b4a4d79b905bc103",
+  "version": "1.2.12"
 }
